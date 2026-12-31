@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using BattleCore.Math;
 
 namespace BattleCore.Combat
@@ -52,6 +53,26 @@ namespace BattleCore.Combat
         public int AttackCooldownTicks;
         public bool Alive = true;
         public readonly List<BuffState> Buffs = new List<BuffState>();
+
+        // 机制基准值（由配置初始化，机制每 tick 重算修正比例，避免复利叠加）
+        public Fixed64 BaseMaxHp;
+        public Fixed64 BaseAtk;
+        public Fixed64 BaseDef;
+        public Fixed64 BaseSkillPower;
+
+        // 势力机制修正比例（每 tick 清零后由各机制重算）
+        public Fixed64 MechanicAtkBonus;
+        public Fixed64 MechanicDefBonus;
+        public Fixed64 MechanicHpFactorBonus;
+        public Fixed64 MechanicSkillPowerBonus;
+        public Fixed64 MechanicDrBonus;
+        public Fixed64 MechanicSpeedBonus;
+        public Fixed64 MechanicRangeBonus;
+        public Fixed64 MechanicLifesteal;
+
+        // 持久机制状态（纳入战报哈希）
+        public int ShotCount;
+        public bool TengjiaIgnited;
 
         public bool EnergyFull => Alive && Energy.Raw >= BattleCore.Config.BattleConstants.EnergyMax * Fixed64.One;
     }

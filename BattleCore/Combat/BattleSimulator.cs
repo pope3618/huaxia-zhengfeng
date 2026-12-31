@@ -1,26 +1,34 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 using BattleCore.Config;
 using BattleCore.Math;
+using BattleCore.Mechanics;
 using BattleCore.Replay;
 
 namespace BattleCore.Combat
 {
     /// <summary>
-    /// 确定性 30Hz 战斗核心：Q16.16 定点数 + Xorshift128 + 稳定实体序结算。
+    /// 确定性 30Hz 战斗核心：Q16.16 定点数 + Xorshift128 + 稳定实体序结算 + 12 势力机制效果器。
     /// 禁止使用 DateTime、浮点战斗运算及依赖哈希表遍历顺序的逻辑。
     /// </summary>
     public sealed class BattleSimulator
     {
+        private struct MechanicBinding
+        {
+            public IFactionMechanic Handler;
+            public BattleSide Side;
+        }
+
         private readonly BattleConfig _config;
         private readonly Xorshift128 _rng;
         private readonly BattleReplay _replay;
         private readonly IncrementalHash _hash;
         private readonly List<UnitState> _units = new List<UnitState>();
         private readonly List<BattleInput> _pendingInputs = new List<BattleInput>();
+        private readonly List<MechanicBinding> _bindings = new List<MechanicBinding>();
+        private readonly BattleContext _ctx;
         private int _tick;
         private bool _finished;
 
@@ -44,24 +52,22 @@ namespace BattleCore.Combat
                 TickRate = BattleConstants.TickRate
             };
 
-            foreach (var setup in setups)
-            {
-                _units.Add(CreateUnit(setup));
-            }
+            foreach (var setup in setups) _units.Add(CreateUnit(setup));
             _units.Sort((a, b) => a.EntityId.CompareTo(b.EntityId));
+            _ctx = new BattleContext(config, _units, _rng);
+            RegisterMechanics();
+            RefreshMechanicBonuses(0);
             WriteStateToHash();
         }
 
-        public void ApplyInput(BattleInput input)
-        {
-            _pendingInputs.Add(input);
-        }
+        public void ApplyInput(BattleInput input) => _pendingInputs.Add(input);
 
         /// <summary>推进一个固定步长（1/30 秒）。</summary>
         public void Step()
         {
             if (_finished) return;
             int tick = _tick;
+            _ctx.Tick = tick;
 
             // 1. 处理本 tick 输入，按 (Tick, EntityId) 稳定排序
             var inputs = new List<BattleInput>();
@@ -82,7 +88,10 @@ namespace BattleCore.Combat
                     _replay.RejectedInputs.Add(inputs[i].ToCanonicalString());
             }
 
-            // 2. 稳定实体序行动
+            // 2. 重算势力机制修正（每 tick 清零避免复利）
+            RefreshMechanicBonuses(tick);
+
+            // 3. 稳定实体序行动
             for (int i = 0; i < _units.Count; i++)
             {
                 var u = _units[i];
@@ -96,7 +105,7 @@ namespace BattleCore.Combat
                     if (target != null)
                     {
                         PerformAutoAttack(u, target);
-                        u.AttackCooldownTicks = AttackIntervalTicks(u.AttackSpeed);
+                        u.AttackCooldownTicks = AttackIntervalTicks(u);
                     }
                 }
             }
@@ -104,7 +113,7 @@ namespace BattleCore.Combat
             _tick++;
             WriteStateToHash();
 
-            // 3. 胜负判定
+            // 4. 胜负判定
             bool aAlive = false, bAlive = false;
             for (int i = 0; i < _units.Count; i++)
             {
@@ -140,6 +149,61 @@ namespace BattleCore.Combat
             _replay.HashHex = ToHex(_hash.GetHashAndReset());
         }
 
+        private void RegisterMechanics()
+        {
+            var keys = new List<string>();
+            for (int i = 0; i < _units.Count; i++)
+            {
+                var u = _units[i];
+                string key = ((byte)u.Side).ToString() + "|" + (u.Faction ?? "");
+                if (!keys.Contains(key)) keys.Add(key);
+            }
+            keys.Sort(StringComparer.Ordinal);
+            for (int i = 0; i < keys.Count; i++)
+            {
+                var parts = keys[i].Split('|');
+                var side = (BattleSide)byte.Parse(parts[0]);
+                string faction = parts[1];
+                if (!_config.Factions.TryGetValue(faction, out var fc)) continue;
+                var handler = FactionMechanicRegistry.Create(fc.MechanicId);
+                if (handler == null)
+                    throw new NotSupportedException("Unknown faction mechanic: " + fc.MechanicId);
+                _bindings.Add(new MechanicBinding { Handler = handler, Side = side });
+                handler.OnBattleStart(_ctx, side);
+            }
+        }
+
+        /// <summary>清零机制修正 → 按稳定绑定序执行效果器 → 重算有效属性。</summary>
+        private void RefreshMechanicBonuses(int tick)
+        {
+            for (int i = 0; i < _units.Count; i++)
+            {
+                var u = _units[i];
+                u.MechanicAtkBonus = Fixed64.Zero;
+                u.MechanicDefBonus = Fixed64.Zero;
+                u.MechanicHpFactorBonus = Fixed64.Zero;
+                u.MechanicSkillPowerBonus = Fixed64.Zero;
+                u.MechanicDrBonus = Fixed64.Zero;
+                u.MechanicSpeedBonus = Fixed64.Zero;
+                u.MechanicRangeBonus = Fixed64.Zero;
+                u.MechanicLifesteal = Fixed64.Zero;
+            }
+            for (int i = 0; i < _bindings.Count; i++)
+                _bindings[i].Handler.OnTick(_ctx, _bindings[i].Side, tick);
+            for (int i = 0; i < _units.Count; i++)
+                RefreshEffectiveStats(_units[i]);
+        }
+
+        private static void RefreshEffectiveStats(UnitState u)
+        {
+            Fixed64 cap = Percent(BattleConstants.AtkBuffCap);
+            u.Atk = u.BaseAtk * (Fixed64.OneValue + Fixed64.Clamp(u.MechanicAtkBonus, Fixed64.Zero, cap));
+            u.Def = u.BaseDef * (Fixed64.OneValue + Fixed64.Clamp(u.MechanicDefBonus, Fixed64.Zero, cap));
+            u.MaxHp = u.BaseMaxHp * (Fixed64.OneValue + Fixed64.Clamp(u.MechanicHpFactorBonus, Fixed64.Zero, cap));
+            if (u.Hp.Raw > u.MaxHp.Raw) u.Hp = u.MaxHp;
+            u.SkillPower = u.BaseSkillPower * (Fixed64.OneValue + Fixed64.Clamp(u.MechanicSkillPowerBonus, Fixed64.Zero, cap));
+        }
+
         private UnitState CreateUnit(UnitSetup setup)
         {
             if (!_config.Attrs.TryGetValue(setup.GeneralId, out var a))
@@ -173,6 +237,10 @@ namespace BattleCore.Combat
                 }
             }
 
+            var maxHp = Fixed64.FromFloat(hp * hpMod);
+            var baseAtk = Fixed64.FromFloat(atk * atkMod);
+            var baseDef = Fixed64.FromFloat(def * defMod);
+            var baseSkillPower = Fixed64.FromFloat(skillPower);
             return new UnitState
             {
                 EntityId = setup.EntityId,
@@ -184,15 +252,19 @@ namespace BattleCore.Combat
                 Row = setup.Row,
                 Col = setup.Col,
                 Level = level,
-                MaxHp = Fixed64.FromFloat(hp * hpMod),
-                Atk = Fixed64.FromFloat(atk * atkMod),
-                Def = Fixed64.FromFloat(def * defMod),
+                BaseMaxHp = maxHp,
+                BaseAtk = baseAtk,
+                BaseDef = baseDef,
+                BaseSkillPower = baseSkillPower,
+                MaxHp = maxHp,
+                Hp = maxHp,
+                Atk = baseAtk,
+                Def = baseDef,
                 CritRate = Fixed64.FromFloat(critRate),
-                SkillPower = Fixed64.FromFloat(skillPower),
+                SkillPower = baseSkillPower,
                 AttackSpeed = Fixed64.FromFloat(attackSpeed * spdMod),
                 BaseDamageReduction = Fixed64.FromFloat(baseDr),
-                Energy = Fixed64.Zero,
-                Hp = Fixed64.FromFloat(hp * hpMod)
+                Energy = Fixed64.Zero
             };
         }
 
@@ -210,6 +282,9 @@ namespace BattleCore.Combat
             DealDamage(caster, target, coeff, true);
             caster.Energy = Fixed64.Zero;
             caster.CooldownTicks = skill.ActiveCd * BattleConstants.TickRate;
+            for (int i = 0; i < _bindings.Count; i++)
+                if (_bindings[i].Side == caster.Side) _bindings[i].Handler.OnSkillCast(_ctx, caster.Side, caster);
+            RefreshMechanicBonuses(_tick);
             return true;
         }
 
@@ -222,25 +297,54 @@ namespace BattleCore.Combat
         private void DealDamage(UnitState attacker, UnitState target, Fixed64 coeff, bool isSkill)
         {
             Fixed64 counter = GetCounterMultiplier(attacker.TroopId, target.TroopId);
-            // 策划案 §3.3：受伤系数 100/(100+DEF)，DEF 越高递减
-            Fixed64 takenRatio = Fixed64.FromInt(100) / (Fixed64.FromInt(100) + target.Def);
             Fixed64 skillPower = isSkill ? attacker.SkillPower : Fixed64.OneValue;
-            Fixed64 shieldReduction = Fixed64.OneValue - target.BaseDamageReduction;
+            Fixed64 scale = coeff * counter * skillPower;
+            Fixed64 effectiveDef = target.Def;
 
-            Fixed64 dmg = attacker.Atk * coeff * counter * skillPower * takenRatio * shieldReduction;
+            for (int i = 0; i < _bindings.Count; i++)
+                if (_bindings[i].Side == attacker.Side)
+                    _bindings[i].Handler.OnBeforeDamage(_ctx, attacker.Side, attacker, target, ref scale, ref effectiveDef, isSkill);
+            for (int i = 0; i < _bindings.Count; i++)
+                if (_bindings[i].Side == target.Side)
+                    _bindings[i].Handler.OnBeforeDamage(_ctx, target.Side, attacker, target, ref scale, ref effectiveDef, isSkill);
+
+            // 策划案 §3.3：受伤系数 100/(100+DEF)，DEF 越高递减
+            Fixed64 takenRatio = Fixed64.FromInt(100) / (Fixed64.FromInt(100) + effectiveDef);
+            int drCap = Percent(BattleConstants.DmgReductionCap).Raw;
+            int drRaw = target.TengjiaIgnited ? 0 : target.BaseDamageReduction.Raw + target.MechanicDrBonus.Raw;
+            if (drRaw > drCap) drRaw = drCap;
+            if (drRaw < 0) drRaw = 0;
+            Fixed64 shieldReduction = Fixed64.FromRaw(Fixed64.One - drRaw);
+
+            Fixed64 dmg = attacker.Atk * scale * takenRatio * shieldReduction;
             if (_rng.NextFixed01() < attacker.CritRate)
                 dmg *= Fixed64.FromFloat(BattleConstants.CritDamage);
 
-            int minRaw = Fixed64.One;
-            if (dmg.Raw < minRaw) dmg = Fixed64.FromRaw(minRaw);
+            if (dmg.Raw < Fixed64.One) dmg = Fixed64.FromRaw(Fixed64.One);
             if (dmg.Raw > target.Hp.Raw) dmg = target.Hp;
 
             target.Hp -= dmg;
             AddEnergy(target, BattleConstants.EnergyGainHurt);
+            for (int i = 0; i < _bindings.Count; i++)
+            {
+                if (_bindings[i].Side == attacker.Side)
+                    _bindings[i].Handler.OnAfterDamage(_ctx, attacker.Side, attacker, target, dmg, isSkill);
+                if (_bindings[i].Side == target.Side)
+                    _bindings[i].Handler.OnAfterDamage(_ctx, target.Side, attacker, target, dmg, isSkill);
+            }
+
             if (target.Hp.Raw == 0)
             {
                 target.Alive = false;
                 AddEnergy(attacker, BattleConstants.EnergyGainKill);
+                for (int i = 0; i < _bindings.Count; i++)
+                {
+                    if (_bindings[i].Side == attacker.Side)
+                        _bindings[i].Handler.OnKill(_ctx, attacker.Side, attacker, target);
+                    if (_bindings[i].Side == target.Side)
+                        _bindings[i].Handler.OnKill(_ctx, target.Side, attacker, target);
+                }
+                RefreshMechanicBonuses(_tick);
             }
         }
 
@@ -299,12 +403,15 @@ namespace BattleCore.Combat
 
         private UnitState PickEnemy(UnitState attacker) => PickTarget(attacker);
 
-        private static int AttackIntervalTicks(Fixed64 attackSpeed)
+        private static int AttackIntervalTicks(UnitState u)
         {
-            if (attackSpeed.Raw <= 0) return BattleConstants.TickRate;
-            int ticks = (int)(((long)BattleConstants.TickRate * Fixed64.One) / attackSpeed.Raw);
+            Fixed64 speed = u.AttackSpeed * (Fixed64.OneValue + Fixed64.Clamp(u.MechanicSpeedBonus, Fixed64.Zero, Percent(BattleConstants.SpdBuffCap)));
+            if (speed.Raw <= 0) return BattleConstants.TickRate;
+            int ticks = (int)(((long)BattleConstants.TickRate * Fixed64.One) / speed.Raw);
             return ticks < 1 ? 1 : ticks;
         }
+
+        private static Fixed64 Percent(int p) => Fixed64.FromInt(p) / Fixed64.FromInt(100);
 
         private static int IndexOf(string[] arr, string value)
         {
@@ -327,23 +434,25 @@ namespace BattleCore.Combat
                 var u = _units[i];
                 WriteInt32LE(_hash, u.EntityId);
                 WriteInt32LE(_hash, u.Hp.Raw);
+                WriteInt32LE(_hash, u.MaxHp.Raw);
+                WriteInt32LE(_hash, u.Atk.Raw);
+                WriteInt32LE(_hash, u.Def.Raw);
                 WriteInt32LE(_hash, u.Energy.Raw);
                 WriteInt32LE(_hash, u.AttackCooldownTicks);
                 WriteInt32LE(_hash, u.CooldownTicks);
+                WriteInt32LE(_hash, u.MechanicAtkBonus.Raw);
+                WriteInt32LE(_hash, u.MechanicDrBonus.Raw);
+                WriteInt32LE(_hash, u.ShotCount);
                 WriteByte(_hash, u.Alive ? (byte)1 : (byte)0);
+                WriteByte(_hash, u.TengjiaIgnited ? (byte)1 : (byte)0);
             }
+            _ctx.AppendStateHash(_hash);
         }
 
-        private static void WriteInt32LE(IncrementalHash hash, int value)
-        {
-            uint v = unchecked((uint)value);
-            WriteUInt32LE(hash, v);
-        }
+        private static void WriteInt32LE(IncrementalHash hash, int value) => WriteUInt32LE(hash, unchecked((uint)value));
 
         private static void WriteUInt32LE(IncrementalHash hash, uint v)
-        {
-            hash.AppendData(new[] { (byte)(v & 0xFF), (byte)((v >> 8) & 0xFF), (byte)((v >> 16) & 0xFF), (byte)((v >> 24) & 0xFF) });
-        }
+            => hash.AppendData(new[] { (byte)(v & 0xFF), (byte)((v >> 8) & 0xFF), (byte)((v >> 16) & 0xFF), (byte)((v >> 24) & 0xFF) });
 
         private static void WriteByte(IncrementalHash hash, byte b) => hash.AppendData(new[] { b });
 
