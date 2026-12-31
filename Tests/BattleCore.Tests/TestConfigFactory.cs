@@ -13,10 +13,10 @@ namespace BattleCore.Tests
                 Order = new[] { "cavalry", "archer", "spearman", "shield" },
                 CounterMatrix = new[]
                 {
-                    new[] { 100, 125, 85, 85 },
-                    new[] { 85, 100, 125, 70 },
-                    new[] { 125, 100, 100, 115 },
-                    new[] { 100, 115, 85, 100 }
+                    new[] { 1.00f, 1.25f, 0.85f, 0.85f },
+                    new[] { 0.85f, 1.00f, 1.25f, 0.70f },
+                    new[] { 1.25f, 1.00f, 1.00f, 1.15f },
+                    new[] { 1.00f, 1.15f, 0.85f, 1.00f }
                 },
                 Basic = new List<BasicTroopConfig>
                 {

@@ -147,11 +147,11 @@ namespace Simulator
                 var root = doc.RootElement;
                 var order = new List<string>();
                 foreach (var o in root.GetProperty("order").EnumerateArray()) order.Add(o.GetString());
-                var matrix = new List<int[]>();
+                var matrix = new List<float[]>();
                 foreach (var row in root.GetProperty("counter_matrix").EnumerateArray())
                 {
-                    var r = new List<int>();
-                    foreach (var v in row.EnumerateArray()) r.Add(v.GetInt32());
+                    var r = new List<float>();
+                    foreach (var v in row.EnumerateArray()) r.Add((float)v.GetDouble());
                     matrix.Add(r.ToArray());
                 }
                 cfg.Troops = new TroopConfig { Order = order.ToArray(), CounterMatrix = matrix.ToArray() };

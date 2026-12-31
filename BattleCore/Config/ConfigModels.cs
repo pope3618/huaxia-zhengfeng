@@ -58,7 +58,7 @@ namespace BattleCore.Config
     public sealed class TroopConfig
     {
         public string[] Order;
-        public int[][] CounterMatrix;
+        public float[][] CounterMatrix;
         public List<BasicTroopConfig> Basic = new List<BasicTroopConfig>();
     }
 

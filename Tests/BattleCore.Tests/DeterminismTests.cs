@@ -50,9 +50,9 @@ namespace BattleCore.Tests
         {
             var t = TestConfigFactory.Create().Troops;
             Assert.Equal(new[] { "cavalry", "archer", "spearman", "shield" }, t.Order);
-            Assert.Equal(125, t.CounterMatrix[0][1]); // 骑克弓
-            Assert.Equal(70, t.CounterMatrix[1][3]);  // 盾对弓额外减伤
-            Assert.Equal(115, t.CounterMatrix[2][3]); // 枪破盾
+            Assert.Equal(1.25f, t.CounterMatrix[0][1]); // 骑克弓
+            Assert.Equal(0.70f, t.CounterMatrix[1][3]); // 盾对弓额外减伤
+            Assert.Equal(1.15f, t.CounterMatrix[2][3]); // 枪破盾
         }
 
         [Fact]
