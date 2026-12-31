@@ -18,7 +18,7 @@ namespace BattleCore.Mechanics
                 var u = ctx.Units[i];
                 if (!u.Alive || u.Side != side || u.Faction != "楚" || u.MaxHp.Raw <= 0) continue;
                 int ratio = (int)(((long)u.Hp.Raw << Fixed64.Shift) / u.MaxHp.Raw);
-                int tiers = ratio < 32768 ? (32768 - ratio) / 6554 : 0;
+                int tiers = ratio < 32768 ? (32768 - ratio) / 6553 : 0;
                 if (tiers > 5) tiers = 5;
                 if (tiers < 0) tiers = 0;
                 if (tiers > maxTiers) maxTiers = tiers;
@@ -36,6 +36,18 @@ namespace BattleCore.Mechanics
     {
         public override string MechanicId => "连坐";
 
+        public override void OnBattleStart(BattleContext ctx, BattleSide side)
+        {
+            var s = State(ctx, side, MechanicId);
+            int qin = 0;
+            for (int i = 0; i < ctx.Units.Count; i++)
+            {
+                var u = ctx.Units[i];
+                if (u.Alive && u.Side == side && u.Faction == "秦") qin++;
+            }
+            s[2] = qin; // 记录开局上阵秦将数，阵亡不撤销机制条件
+        }
+
         public override void OnKill(BattleContext ctx, BattleSide side, UnitState killer, UnitState victim)
         {
             if (victim.Side == side) State(ctx, side, MechanicId)[0]++;
@@ -44,14 +56,9 @@ namespace BattleCore.Mechanics
         public override void OnTick(BattleContext ctx, BattleSide side, int tick)
         {
             var s = State(ctx, side, MechanicId);
-            int qinAlive = 0;
-            for (int i = 0; i < ctx.Units.Count; i++)
-            {
-                var u = ctx.Units[i];
-                if (u.Alive && u.Side == side && u.Faction == "秦") qinAlive++;
-            }
+            if (s[2] == 0) OnBattleStart(ctx, side);
             int drPct = 0;
-            if (qinAlive >= 3)
+            if (s[2] >= 3)
             {
                 if (s[0] == 0) drPct = 12;
                 else if (s[0] == 1) drPct = 6;
