@@ -1,0 +1,2754 @@
+{
+  "meta": {
+    "game": "华夏·争锋",
+    "version": "V1.0",
+    "source_doc": "华夏争锋_策划方案_V1.0_完善版.docx",
+    "count": 108,
+    "id_ref": "generals_skills_108.json#general_id",
+    "level_range": [
+      1,
+      80
+    ],
+    "derived_formulas": {
+      "hp": "800 + com*18 + level*40",
+      "atk": "60 + str*3.2 + level*6",
+      "def": "20 + com*1.2 + level*3",
+      "damage_reduction": "100/(100+def)",
+      "skill_power": "1.0 + int*0.0035",
+      "crit_rate": "min(0.45, 0.05 + str*0.0006)",
+      "crit_damage": 1.5,
+      "attack_speed": "min(1.3, 0.9 + level*0.003)"
+    },
+    "exp_table": {
+      "1-20": {
+        "base": 100,
+        "levels": "1-19",
+        "seg_total": 19000,
+        "cum_total": 19000
+      },
+      "21-40": {
+        "base": 300,
+        "levels": "20-39",
+        "seg_total": 177000,
+        "cum_total": 196000
+      },
+      "41-60": {
+        "base": 600,
+        "levels": "40-59",
+        "seg_total": 594000,
+        "cum_total": 790000
+      },
+      "61-80": {
+        "base": 1000,
+        "levels": "60-79",
+        "seg_total": 1390000,
+        "cum_total": 2180000
+      },
+      "formula": "Exp(Lv→Lv+1)=base*Lv"
+    },
+    "lord_note": "主公无额外隐藏数值加成，主公特性由势力机制/羁绊实现；招募稀有度由后续 gacha.json 单独配置",
+    "status": "baseline_ready_for_battlecore"
+  },
+  "generals": [
+    {
+      "general_id": 1001,
+      "name": "项羽",
+      "faction": "楚",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": true,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "lord"
+    },
+    {
+      "general_id": 1002,
+      "name": "龙且",
+      "faction": "楚",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1003,
+      "name": "钟离眛",
+      "faction": "楚",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1004,
+      "name": "季布",
+      "faction": "楚",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1005,
+      "name": "英布",
+      "faction": "楚",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1006,
+      "name": "范增",
+      "faction": "楚",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1007,
+      "name": "项伯",
+      "faction": "楚",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1008,
+      "name": "项梁",
+      "faction": "楚",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1009,
+      "name": "虞子期",
+      "faction": "楚",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": true,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1010,
+      "name": "秦始皇",
+      "faction": "秦",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": true,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "lord"
+    },
+    {
+      "general_id": 1011,
+      "name": "白起",
+      "faction": "秦",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1012,
+      "name": "王贲",
+      "faction": "秦",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1013,
+      "name": "蒙武",
+      "faction": "秦",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1014,
+      "name": "尉缭",
+      "faction": "秦",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1015,
+      "name": "李斯",
+      "faction": "秦",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1016,
+      "name": "姚贾",
+      "faction": "秦",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1017,
+      "name": "王翦",
+      "faction": "秦",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1018,
+      "name": "蒙恬",
+      "faction": "秦",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1019,
+      "name": "赵武灵王",
+      "faction": "赵",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": true,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "lord"
+    },
+    {
+      "general_id": 1020,
+      "name": "李牧",
+      "faction": "赵",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1021,
+      "name": "赵奢",
+      "faction": "赵",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1022,
+      "name": "蔺相如",
+      "faction": "赵",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1023,
+      "name": "毛遂",
+      "faction": "赵",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1024,
+      "name": "公孙龙",
+      "faction": "赵",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1025,
+      "name": "廉颇",
+      "faction": "赵",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1026,
+      "name": "庞煖",
+      "faction": "赵",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1027,
+      "name": "乐毅",
+      "faction": "赵",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1028,
+      "name": "刘邦",
+      "faction": "西汉",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": true,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "lord"
+    },
+    {
+      "general_id": 1029,
+      "name": "韩信",
+      "faction": "西汉",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1030,
+      "name": "霍去病",
+      "faction": "西汉",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1031,
+      "name": "灌婴",
+      "faction": "西汉",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1032,
+      "name": "张良",
+      "faction": "西汉",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1033,
+      "name": "陈平",
+      "faction": "西汉",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1034,
+      "name": "娄敬",
+      "faction": "西汉",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1035,
+      "name": "卫青",
+      "faction": "西汉",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1036,
+      "name": "周亚夫",
+      "faction": "西汉",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1037,
+      "name": "刘秀",
+      "faction": "东汉",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": true,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "lord"
+    },
+    {
+      "general_id": 1038,
+      "name": "贾复",
+      "faction": "东汉",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1039,
+      "name": "邓禹",
+      "faction": "东汉",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1040,
+      "name": "冯异",
+      "faction": "东汉",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1041,
+      "name": "寇恂",
+      "faction": "东汉",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1042,
+      "name": "马援",
+      "faction": "东汉",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1043,
+      "name": "吴汉",
+      "faction": "东汉",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1044,
+      "name": "耿弇",
+      "faction": "东汉",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1045,
+      "name": "岑彭",
+      "faction": "东汉",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1046,
+      "name": "曹操",
+      "faction": "魏",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": true,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "lord"
+    },
+    {
+      "general_id": 1047,
+      "name": "吕布",
+      "faction": "魏",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1048,
+      "name": "典韦",
+      "faction": "魏",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1049,
+      "name": "徐晃",
+      "faction": "魏",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1050,
+      "name": "郭嘉",
+      "faction": "魏",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1051,
+      "name": "荀彧",
+      "faction": "魏",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1052,
+      "name": "荀攸",
+      "faction": "魏",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1053,
+      "name": "张辽",
+      "faction": "魏",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1054,
+      "name": "张郃",
+      "faction": "魏",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1055,
+      "name": "刘备",
+      "faction": "蜀汉",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": true,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "lord"
+    },
+    {
+      "general_id": 1056,
+      "name": "关羽",
+      "faction": "蜀汉",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1057,
+      "name": "张飞",
+      "faction": "蜀汉",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1058,
+      "name": "马超",
+      "faction": "蜀汉",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1059,
+      "name": "黄忠",
+      "faction": "蜀汉",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1060,
+      "name": "诸葛亮",
+      "faction": "蜀汉",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1061,
+      "name": "庞统",
+      "faction": "蜀汉",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1062,
+      "name": "法正",
+      "faction": "蜀汉",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1063,
+      "name": "赵云",
+      "faction": "蜀汉",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1064,
+      "name": "孙权",
+      "faction": "东吴",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": true,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "lord"
+    },
+    {
+      "general_id": 1065,
+      "name": "太史慈",
+      "faction": "东吴",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1066,
+      "name": "甘宁",
+      "faction": "东吴",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1067,
+      "name": "周瑜",
+      "faction": "东吴",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1068,
+      "name": "张昭",
+      "faction": "东吴",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1069,
+      "name": "鲁肃",
+      "faction": "东吴",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1070,
+      "name": "陆逊",
+      "faction": "东吴",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1071,
+      "name": "吕蒙",
+      "faction": "东吴",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1072,
+      "name": "程普",
+      "faction": "东吴",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1073,
+      "name": "刘裕",
+      "faction": "晋",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": true,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "lord"
+    },
+    {
+      "general_id": 1074,
+      "name": "桓温",
+      "faction": "晋",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1075,
+      "name": "王镇恶",
+      "faction": "晋",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1076,
+      "name": "王猛",
+      "faction": "晋",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1077,
+      "name": "谢安",
+      "faction": "晋",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1078,
+      "name": "苻坚",
+      "faction": "晋",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1079,
+      "name": "谢玄",
+      "faction": "晋",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1080,
+      "name": "慕容垂",
+      "faction": "晋",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1081,
+      "name": "姚苌",
+      "faction": "晋",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1082,
+      "name": "李世民",
+      "faction": "唐",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": true,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "lord"
+    },
+    {
+      "general_id": 1083,
+      "name": "李元霸",
+      "faction": "唐",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": true,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1084,
+      "name": "秦琼",
+      "faction": "唐",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1085,
+      "name": "尉迟恭",
+      "faction": "唐",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1086,
+      "name": "程咬金",
+      "faction": "唐",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1087,
+      "name": "李靖",
+      "faction": "唐",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1088,
+      "name": "李勣",
+      "faction": "唐",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1089,
+      "name": "房玄龄",
+      "faction": "唐",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1090,
+      "name": "杜如晦",
+      "faction": "唐",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1091,
+      "name": "赵匡胤",
+      "faction": "宋",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": true,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "lord"
+    },
+    {
+      "general_id": 1092,
+      "name": "呼延赞",
+      "faction": "宋",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1093,
+      "name": "杨延昭",
+      "faction": "宋",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1094,
+      "name": "狄青",
+      "faction": "宋",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1095,
+      "name": "赵普",
+      "faction": "宋",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1096,
+      "name": "寇准",
+      "faction": "宋",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1097,
+      "name": "范仲淹",
+      "faction": "宋",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1098,
+      "name": "杨业",
+      "faction": "宋",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1099,
+      "name": "曹彬",
+      "faction": "宋",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1100,
+      "name": "朱元璋",
+      "faction": "明",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": true,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "lord"
+    },
+    {
+      "general_id": 1101,
+      "name": "常遇春",
+      "faction": "明",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1102,
+      "name": "傅友德",
+      "faction": "明",
+      "class": "武力",
+      "primary_attr": "str",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 3.0,
+        "int": 1.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1103,
+      "name": "刘伯温",
+      "faction": "明",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1104,
+      "name": "姚广孝",
+      "faction": "明",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1105,
+      "name": "杨士奇",
+      "faction": "明",
+      "class": "智力",
+      "primary_attr": "int",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.0,
+        "int": 3.0,
+        "com": 1.5
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1106,
+      "name": "徐达",
+      "faction": "明",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1107,
+      "name": "戚继光",
+      "faction": "明",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    },
+    {
+      "general_id": 1108,
+      "name": "俞大猷",
+      "faction": "明",
+      "class": "统帅",
+      "primary_attr": "com",
+      "is_lord": false,
+      "is_romance": false,
+      "base_attrs": {
+        "str": 60,
+        "int": 60,
+        "com": 60
+      },
+      "growth_per_level": {
+        "str": 1.5,
+        "int": 1.5,
+        "com": 3.0
+      },
+      "star": {
+        "min": 1,
+        "max": 5,
+        "primary_attr_per_star": 0.06
+      },
+      "tier": "standard"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "meta": {
+    "game": "华夏·争锋",
+    "version": "V1.0",
+    "source_doc": "华夏争锋_策划方案_V1.0_完善版.docx §2 T3",
+    "count": 12,
+    "stacking_rule": "见策划案 §6 羁绊与势力机制防重复计算；同名效果不叠加，增伤/减伤/破甲封顶见 generals_skills_108.json#meta.cap"
+  },
+  "factions": [
+    {
+      "faction": "楚",
+      "era": "秦末",
+      "lord": "项羽",
+      "lord_class": "武力",
+      "tags": [
+        "勇武爆发"
+      ],
+      "mechanic": {
+        "id": "破釜",
+        "effect": {
+          "trigger": {
+            "hp_ratio_below": 0.5
+          },
+          "per_10pct_hp_lost_atk_bonus": 0.06,
+          "atk_cap": 0.3,
+          "move_speed_bonus": 0.15
+        },
+        "description": "生命低于 50% 时每损失 10% 生命 +6% 攻击，上限 +30%，并获 15% 移速"
+      }
+    },
+    {
+      "faction": "秦",
+      "era": "战国-秦",
+      "lord": "秦始皇",
+      "lord_class": "统帅",
+      "tags": [
+        "军制铁壁"
+      ],
+      "mechanic": {
+        "id": "连坐",
+        "effect": {
+          "trigger": {
+            "min_qin_generals": 3,
+            "no_death": true
+          },
+          "team_damage_reduction": 0.12,
+          "one_death_ratio": 0.5,
+          "two_death_ratio": 0.0
+        },
+        "description": "上阵 ≥3 名秦将且无单位阵亡时全军减伤 12%，阵亡 1 人减半、2 人失效"
+      }
+    },
+    {
+      "faction": "赵",
+      "era": "战国",
+      "lord": "赵武灵王",
+      "lord_class": "统帅",
+      "tags": [
+        "边防骑射"
+      ],
+      "mechanic": {
+        "id": "胡服骑射",
+        "effect": {
+          "target_troop": "cavalry",
+          "move_speed_bonus": 0.12,
+          "range_bonus": 0.1,
+          "auto_attack_splash": 0.08
+        },
+        "description": "骑兵移速 +12%、射程 +10%，普攻附带 8% 溅射"
+      }
+    },
+    {
+      "faction": "西汉",
+      "era": "汉初",
+      "lord": "刘邦",
+      "lord_class": "统帅",
+      "tags": [
+        "大兵团奇谋"
+      ],
+      "mechanic": {
+        "id": "善将将",
+        "effect": {
+          "require_lord_on_field": true,
+          "other_western_han_primary_attr_bonus": 0.08,
+          "per_foreign_general_bonus": 0.02,
+          "foreign_bonus_cap": 0.06
+        },
+        "description": "刘邦在场时其他西汉武将主属性 +8%，每有 1 名异势力武将额外 +2%（上限 +6%）"
+      }
+    },
+    {
+      "faction": "东汉",
+      "era": "东汉",
+      "lord": "刘秀",
+      "lord_class": "武力",
+      "tags": [
+        "复兴韧性"
+      ],
+      "mechanic": {
+        "id": "云台",
+        "effect": {
+          "min_han_generals": 3,
+          "team_hp_regen_per_sec": 0.012,
+          "extra_min_generals": 5,
+          "extra_damage_reduction": 0.1
+        },
+        "description": "上阵 ≥3 名东汉武将时全军每秒回复 1.2% 最大生命；≥5 名时额外减伤 10%"
+      }
+    },
+    {
+      "faction": "魏",
+      "era": "三国",
+      "lord": "曹操",
+      "lord_class": "武力",
+      "tags": [
+        "霸道控制"
+      ],
+      "mechanic": {
+        "id": "挟天子",
+        "effect": {
+          "on_enemy_kill": true,
+          "targets": [
+            "曹操",
+            "魏将"
+          ],
+          "atk_bonus_per_stack": 0.08,
+          "max_stacks": 3,
+          "duration_sec": 8
+        },
+        "description": "击杀敌方单位后曹操及魏将攻击 +8%，可叠 3 层，持续 8 秒"
+      }
+    },
+    {
+      "faction": "蜀汉",
+      "era": "三国",
+      "lord": "刘备",
+      "lord_class": "武力",
+      "tags": [
+        "仁义羁绊"
+      ],
+      "mechanic": {
+        "id": "桃园",
+        "effect": {
+          "required": [
+            "刘备",
+            "关羽",
+            "张飞"
+          ],
+          "trigger": "首次释放技能",
+          "team_atk_bonus": 0.15,
+          "team_damage_reduction": 0.15,
+          "duration_sec": 6,
+          "cooldown_sec": 20
+        },
+        "description": "刘关张首次释放技能时全队 +15% 攻击与 +15% 减伤，持续 6 秒（冷却 20 秒）"
+      }
+    },
+    {
+      "faction": "东吴",
+      "era": "三国",
+      "lord": "孙权",
+      "lord_class": "智力",
+      "tags": [
+        "水火制衡"
+      ],
+      "mechanic": {
+        "id": "火攻",
+        "effect": {
+          "fire_skill_damage_bonus": 0.2,
+          "water_terrain_or_tengjia_multiplier": 1.5,
+          "can_ignite_tengjia": true
+        },
+        "description": "火攻类技能伤害 +20%，对水战地形或藤甲目标再 ×1.5，可引爆藤甲"
+      }
+    },
+    {
+      "faction": "晋",
+      "era": "两晋十六国",
+      "lord": "刘裕",
+      "lord_class": "武力",
+      "tags": [
+        "乱世群雄"
+      ],
+      "mechanic": {
+        "id": "五胡",
+        "effect": {
+          "can_recruit_foreign_special_troop": true,
+          "min_foreign_linked_generals": 2,
+          "foreign_unit_lifesteal": 0.08
+        },
+        "description": "可征募异族特殊兵种，异族单位获得 8% 伤害吸血（需上阵 ≥2 名异族关联武将）"
+      }
+    },
+    {
+      "faction": "唐",
+      "era": "唐",
+      "lord": "李世民",
+      "lord_class": "武力",
+      "tags": [
+        "盛世全能"
+      ],
+      "mechanic": {
+        "id": "天可汗",
+        "effect": {
+          "all_troop_attr_bonus": 0.05,
+          "per_distinct_faction_bonus": 0.01,
+          "distinct_faction_cap": 0.05
+        },
+        "description": "全兵种属性 +5%，每有 1 个不同势力武将额外 +1%（上限 +5%）"
+      }
+    },
+    {
+      "faction": "宋",
+      "era": "宋",
+      "lord": "赵匡胤",
+      "lord_class": "武力",
+      "tags": [
+        "坚城火器"
+      ],
+      "mechanic": {
+        "id": "坚壁",
+        "effect": {
+          "damage_reduction_troops": [
+            "shield",
+            "firearm"
+          ],
+          "damage_reduction_bonus": 0.15,
+          "range_troops": [
+            "archer",
+            "firearm"
+          ],
+          "range_bonus": 0.1
+        },
+        "description": "盾兵与火器兵减伤 +15%，弓兵与火器兵射程 +10%"
+      }
+    },
+    {
+      "faction": "明",
+      "era": "明",
+      "lord": "朱元璋",
+      "lord_class": "武力",
+      "tags": [
+        "火器北伐"
+      ],
+      "mechanic": {
+        "id": "神机",
+        "effect": {
+          "target_troop": "firearm",
+          "atk_bonus": 0.2,
+          "reload_reduction_sec": 0.5,
+          "armor_break_after_shots": 3,
+          "armor_break_on_shot": 4,
+          "armor_break_ratio": 0.3
+        },
+        "description": "火器兵攻击 +20%、装填时间 -0.5 秒，连续射击 3 次后第 4 次附带 30% 破甲"
+      }
+    }
+  ]
+}

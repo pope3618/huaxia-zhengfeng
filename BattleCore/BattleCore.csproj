@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>BattleCore</AssemblyName>
+    <RootNamespace>BattleCore</RootNamespace>
+    <Description>华夏·争锋 确定性战斗核心（Unity 客户端与 .NET 8 校验服务共用，零 UnityEngine 引用）</Description>
+  </PropertyGroup>
+</Project>

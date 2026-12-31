@@ -1,0 +1,26 @@
+{
+  "config_ver": "v1.0",
+  "algorithm": "sha256",
+  "files": [
+    {
+      "name": "generals_skills_108.json",
+      "sha256": "8c6d3ff1d3538db078cf8c7e2b1aa3866042fcf076843e7d0a61146a4a6d745b",
+      "bytes": 66683
+    },
+    {
+      "name": "generals_attrs_108.json",
+      "sha256": "0745d62ad39e98ebd55857556b008340b8b5cac24ff4fa8d933ae4074feac996",
+      "bytes": 58208
+    },
+    {
+      "name": "troops.json",
+      "sha256": "1a10b52d22b5284473cf98f00ca3a1ac52c12246a203e1a8b5958249a08f83cc",
+      "bytes": 3762
+    },
+    {
+      "name": "factions.json",
+      "sha256": "e029c47c32353b42d800bc7ad44439814e248fb6bd689b1130fb110d7b9567d4",
+      "bytes": 7143
+    }
+  ]
+}

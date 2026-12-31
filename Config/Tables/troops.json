@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "game": "华夏·争锋",
+    "version": "V1.0",
+    "source_doc": "华夏争锋_策划方案_V1.0_完善版.docx §5",
+    "global_multiplier": {
+      "counter": 1.25,
+      "countered": 0.85,
+      "neutral": 1.0
+    },
+    "matrix_source": "§5.1 攻击方×防守方 4×4 克制矩阵",
+    "notes": {
+      "cavalry->shield": "0.85（被盾减伤）",
+      "archer->shield": "0.70（盾对弓额外减伤 15%）",
+      "spearman->shield": "1.15（破防：盾兵基础减伤失效）",
+      "base_rule": "克制 ×1.25、被克 ×0.85、盾兵基础减伤另计"
+    },
+    "status": "baseline_pending_1000_match_simulation"
+  },
+  "order": [
+    "cavalry",
+    "archer",
+    "spearman",
+    "shield"
+  ],
+  "counter_matrix": [
+    [
+      1.0,
+      1.25,
+      0.85,
+      0.85
+    ],
+    [
+      0.85,
+      1.0,
+      1.25,
+      0.7
+    ],
+    [
+      1.25,
+      1.0,
+      1.0,
+      1.15
+    ],
+    [
+      1.0,
+      1.15,
+      0.85,
+      1.0
+    ]
+  ],
+  "basic": [
+    {
+      "troop_id": "cavalry",
+      "name": "骑兵",
+      "mods": {
+        "hp": 1.05,
+        "atk": 1.1,
+        "def": 0.95,
+        "range": 1,
+        "move": 1.15,
+        "atk_spd": 1.0
+      },
+      "traits": []
+    },
+    {
+      "troop_id": "archer",
+      "name": "弓兵",
+      "mods": {
+        "hp": 0.85,
+        "atk": 1.0,
+        "def": 0.85,
+        "range": 3,
+        "move": 0.95,
+        "atk_spd": 1.05
+      },
+      "traits": []
+    },
+    {
+      "troop_id": "spearman",
+      "name": "枪兵",
+      "mods": {
+        "hp": 1.0,
+        "atk": 0.95,
+        "def": 1.05,
+        "range": 1,
+        "move": 0.95,
+        "atk_spd": 0.95
+      },
+      "traits": [
+        "破防：对盾兵使盾兵基础减伤失效"
+      ]
+    },
+    {
+      "troop_id": "shield",
+      "name": "盾兵",
+      "mods": {
+        "hp": 1.25,
+        "atk": 0.8,
+        "def": 1.25,
+        "range": 1,
+        "move": 0.85,
+        "atk_spd": 0.9
+      },
+      "traits": [
+        "基础减伤 10%（枪兵攻击时失效）"
+      ],
+      "base_damage_reduction": 0.1
+    }
+  ],
+  "special": [
+    {
+      "troop_id": "tengjia",
+      "name": "藤甲兵",
+      "family": "shield",
+      "traits": {
+        "physical_damage_reduction": 0.4,
+        "immune_slash": true
+      },
+      "weakness": {
+        "fire_multiplier": 2.0,
+        "wu_fire_ignite": true
+      },
+      "faction_rule": "归属盾兵系"
+    },
+    {
+      "troop_id": "female",
+      "name": "女兵",
+      "family": "mixed",
+      "traits": {
+        "mobility": 0.15,
+        "can_equip_strategy_and_heal": true
+      },
+      "weakness": {
+        "cavalry_charge_multiplier": 1.25
+      }
+    },
+    {
+      "troop_id": "firearm",
+      "name": "火器兵",
+      "family": "archer",
+      "unlock_factions": [
+        "宋",
+        "明"
+      ],
+      "traits": {
+        "range_bonus": true,
+        "armor_penetration": 0.5,
+        "reload_seconds": 3.5
+      },
+      "weakness": {
+        "reload_melee_damage_multiplier": 0.6
+      }
+    },
+    {
+      "troop_id": "elephant",
+      "name": "象兵",
+      "family": "special",
+      "recruit_rule": "晋·五胡 异族特殊兵种（需上阵 ≥2 名异族关联武将）",
+      "traits": {
+        "trample_radius": 2,
+        "splash_ratio": 0.4
+      },
+      "weakness": {
+        "fire_multiplier": 2.0,
+        "spearman_multiplier": 1.3
+      }
+    }
+  ],
+  "note": "基础兵种 mods 为 BattleCore 可运行初始基线（策划案未定义兵种基础乘数），M1 1,000 场自动对战校准后回写"
+}
