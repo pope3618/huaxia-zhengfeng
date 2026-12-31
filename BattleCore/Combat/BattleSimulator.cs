@@ -136,15 +136,15 @@ namespace BattleCore.Combat
         private void Finish()
         {
             _finished = true;
-            Fixed64 hpA = Fixed64.Zero, hpB = Fixed64.Zero;
+            long hpA = 0, hpB = 0;
             for (int i = 0; i < _units.Count; i++)
             {
                 if (!_units[i].Alive) continue;
-                if (_units[i].Side == BattleSide.SideA) hpA += _units[i].Hp;
-                else hpB += _units[i].Hp;
+                if (_units[i].Side == BattleSide.SideA) hpA += _units[i].Hp.Raw;
+                else hpB += _units[i].Hp.Raw;
             }
             // 完全相等时判 SideA 胜，保证确定性
-            _replay.Winner = (byte)(hpB.Raw > hpA.Raw ? BattleSide.SideB : BattleSide.SideA);
+            _replay.Winner = (byte)(hpB > hpA ? BattleSide.SideB : BattleSide.SideA);
             _replay.TotalTicks = _tick;
             _replay.HashHex = ToHex(_hash.GetHashAndReset());
         }

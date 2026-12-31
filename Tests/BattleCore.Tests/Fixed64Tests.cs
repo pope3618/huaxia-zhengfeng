@@ -13,7 +13,7 @@ namespace BattleCore.Tests
             var b = Fixed64.FromFloat(0.5f);
             Assert.Equal(Fixed64.FromFloat(1.75f), a + b);
             Assert.Equal(Fixed64.FromFloat(0.75f), a - b);
-            Assert.Equal(81920, (a + b).Raw);
+            Assert.Equal(114688, (a + b).Raw);
         }
 
         [Fact]

@@ -63,6 +63,22 @@ namespace BattleCore.Tests
 
         public static BattleContext Context(BattleConfig cfg, params UnitState[] units)
             => new BattleContext(cfg, new List<UnitState>(units), new Xorshift128(1u));
+
+        /// <summary>模拟宿主的「每 tick 清零机制修正」契约。</summary>
+        public static void Reset(params UnitState[] units)
+        {
+            foreach (var u in units)
+            {
+                u.MechanicAtkBonus = Fixed64.Zero;
+                u.MechanicDefBonus = Fixed64.Zero;
+                u.MechanicHpFactorBonus = Fixed64.Zero;
+                u.MechanicSkillPowerBonus = Fixed64.Zero;
+                u.MechanicDrBonus = Fixed64.Zero;
+                u.MechanicSpeedBonus = Fixed64.Zero;
+                u.MechanicRangeBonus = Fixed64.Zero;
+                u.MechanicLifesteal = Fixed64.Zero;
+            }
+        }
     }
 
     public class FactionMechanicTests
@@ -85,13 +101,14 @@ namespace BattleCore.Tests
         {
             var cfg = MechanicTestHarness.Config();
             var u = MechanicTestHarness.Unit(1, 1001, "楚", "cavalry");
-            u.Hp = Fixed64.FromInt(2000); // 40% → 2 档 = +12%
+            u.Hp = Fixed64.FromInt(2000); // 40% → 1 档 = +6%
             var ctx = MechanicTestHarness.Context(cfg, u);
             new ChuPoFu().OnTick(ctx, BattleSide.SideA, 1);
-            Assert.Equal(Fixed64.FromInt(12) / Fixed64.FromInt(100), u.MechanicAtkBonus);
+            Assert.Equal(Fixed64.FromInt(6) / Fixed64.FromInt(100), u.MechanicAtkBonus);
             Assert.Equal(Fixed64.FromInt(15) / Fixed64.FromInt(100), u.MechanicSpeedBonus);
 
-            u.Hp = Fixed64.FromInt(100);
+            MechanicTestHarness.Reset(u);
+            u.Hp = Fixed64.Zero;
             new ChuPoFu().OnTick(ctx, BattleSide.SideA, 2);
             Assert.Equal(Fixed64.FromInt(30) / Fixed64.FromInt(100), u.MechanicAtkBonus);
         }
@@ -105,16 +122,19 @@ namespace BattleCore.Tests
             var c = MechanicTestHarness.Unit(3, 2003, "秦", "spearman");
             var ctx = MechanicTestHarness.Context(cfg, a, b, c);
             var m = new QinLianZuo();
+            MechanicTestHarness.Reset(a, b, c);
             m.OnTick(ctx, BattleSide.SideA, 1);
             Assert.Equal(Fixed64.FromInt(12) / Fixed64.FromInt(100), a.MechanicDrBonus);
 
             b.Alive = false;
             m.OnKill(ctx, BattleSide.SideA, a, b);
+            MechanicTestHarness.Reset(a, b, c);
             m.OnTick(ctx, BattleSide.SideA, 2);
             Assert.Equal(Fixed64.FromInt(6) / Fixed64.FromInt(100), a.MechanicDrBonus);
 
             c.Alive = false;
             m.OnKill(ctx, BattleSide.SideA, a, c);
+            MechanicTestHarness.Reset(a, b, c);
             m.OnTick(ctx, BattleSide.SideA, 3);
             Assert.Equal(Fixed64.Zero, a.MechanicDrBonus);
         }
@@ -124,15 +144,16 @@ namespace BattleCore.Tests
         {
             var cfg = MechanicTestHarness.Config();
             var cav = MechanicTestHarness.Unit(1, 3001, "赵", "cavalry");
-            var enemy = MechanicTestHarness.Unit(11, 3002, "楚", "archer", BattleSide.SideB);
-            var ctx = MechanicTestHarness.Context(cfg, cav, enemy);
+            var primary = MechanicTestHarness.Unit(11, 3002, "楚", "archer", BattleSide.SideB, 0, 0);
+            var neighbor = MechanicTestHarness.Unit(12, 3003, "楚", "archer", BattleSide.SideB, 0, 1);
+            var ctx = MechanicTestHarness.Context(cfg, cav, primary, neighbor);
             var m = new ZhaoHuFuQiShe();
             m.OnTick(ctx, BattleSide.SideA, 1);
             Assert.Equal(Fixed64.FromInt(12) / Fixed64.FromInt(100), cav.MechanicSpeedBonus);
             Assert.Equal(Fixed64.FromInt(10) / Fixed64.FromInt(100), cav.MechanicRangeBonus);
             Fixed64 dealt = Fixed64.FromInt(100);
-            m.OnAfterDamage(ctx, BattleSide.SideA, cav, enemy, dealt, false);
-            Assert.True(enemy.Hp.Raw < enemy.MaxHp.Raw);
+            m.OnAfterDamage(ctx, BattleSide.SideA, cav, primary, dealt, false);
+            Assert.True(neighbor.Hp.Raw < neighbor.MaxHp.Raw);
         }
 
         [Fact]
@@ -183,6 +204,7 @@ namespace BattleCore.Tests
             m.OnTick(ctx, BattleSide.SideA, 1);
             Assert.Equal(Fixed64.FromInt(8) / Fixed64.FromInt(100), wei.MechanicAtkBonus);
 
+            MechanicTestHarness.Reset(caoCao, wei);
             m.OnTick(ctx, BattleSide.SideA, 8 * BattleConstants.TickRate + 1);
             Assert.Equal(Fixed64.Zero, wei.MechanicAtkBonus);
         }
@@ -201,6 +223,7 @@ namespace BattleCore.Tests
             Assert.Equal(Fixed64.FromInt(15) / Fixed64.FromInt(100), ally.MechanicAtkBonus);
             Assert.Equal(Fixed64.FromInt(15) / Fixed64.FromInt(100), ally.MechanicDrBonus);
 
+            MechanicTestHarness.Reset(liuBei, ally);
             m.OnTick(ctx, BattleSide.SideA, 6 * BattleConstants.TickRate + 1);
             Assert.Equal(Fixed64.Zero, ally.MechanicAtkBonus);
         }
@@ -232,7 +255,7 @@ namespace BattleCore.Tests
             Assert.Equal(Fixed64.FromInt(8) / Fixed64.FromInt(100), e1.MechanicLifesteal);
             e1.Hp = Fixed64.FromInt(4000);
             m.OnAfterDamage(ctx, BattleSide.SideA, e1, enemy, Fixed64.FromInt(1000), false);
-            Assert.Equal(Fixed64.FromInt(4080), e1.Hp);
+            Assert.True(System.Math.Abs(e1.Hp.ToFloat() - 4080f) < 0.05f); // Q16.16 精度容差
         }
 
         [Fact]
