@@ -26,7 +26,7 @@ namespace BattleCore.Math
 
         /// <summary>仅用于配置反序列化/编辑器工具，禁止在战斗计算路径调用。</summary>
         public static Fixed64 FromFloat(float value)
-            => new Fixed64((int)Math.Round(value * One, MidpointRounding.AwayFromZero));
+            => new Fixed64((int)System.Math.Round(value * One, MidpointRounding.AwayFromZero));
 
         public float ToFloat() => Raw / (float)One;
         public int ToInt() => Raw / One;

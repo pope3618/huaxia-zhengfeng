@@ -92,7 +92,7 @@ namespace BattleCore.Mechanics
                 Fixed64 dmg = attacker.Atk * ratio;
                 Fixed64 taken = Fixed64.FromInt(100) / (Fixed64.FromInt(100) + u.Def);
                 dmg *= taken;
-                int drCap = BattleConstants.DmgReductionCap * Fixed64.One;
+                int drCap = (int)(BattleConstants.DmgReductionCap * Fixed64.One);
                 int shield = u.BaseDamageReduction.Raw + u.MechanicDrBonus.Raw;
                 if (shield > drCap) shield = drCap;
                 dmg = dmg * (Fixed64.FromRaw(Fixed64.One - shield));

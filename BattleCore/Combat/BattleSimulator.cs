@@ -196,7 +196,7 @@ namespace BattleCore.Combat
 
         private static void RefreshEffectiveStats(UnitState u)
         {
-            Fixed64 cap = Percent(BattleConstants.AtkBuffCap);
+            Fixed64 cap = Fixed64.FromFloat(BattleConstants.AtkBuffCap);
             u.Atk = u.BaseAtk * (Fixed64.OneValue + Fixed64.Clamp(u.MechanicAtkBonus, Fixed64.Zero, cap));
             u.Def = u.BaseDef * (Fixed64.OneValue + Fixed64.Clamp(u.MechanicDefBonus, Fixed64.Zero, cap));
             u.MaxHp = u.BaseMaxHp * (Fixed64.OneValue + Fixed64.Clamp(u.MechanicHpFactorBonus, Fixed64.Zero, cap));
@@ -310,7 +310,7 @@ namespace BattleCore.Combat
 
             // 策划案 §3.3：受伤系数 100/(100+DEF)，DEF 越高递减
             Fixed64 takenRatio = Fixed64.FromInt(100) / (Fixed64.FromInt(100) + effectiveDef);
-            int drCap = Percent(BattleConstants.DmgReductionCap).Raw;
+            int drCap = Fixed64.FromFloat(BattleConstants.DmgReductionCap).Raw;
             int drRaw = target.TengjiaIgnited ? 0 : target.BaseDamageReduction.Raw + target.MechanicDrBonus.Raw;
             if (drRaw > drCap) drRaw = drCap;
             if (drRaw < 0) drRaw = 0;
@@ -405,7 +405,7 @@ namespace BattleCore.Combat
 
         private static int AttackIntervalTicks(UnitState u)
         {
-            Fixed64 speed = u.AttackSpeed * (Fixed64.OneValue + Fixed64.Clamp(u.MechanicSpeedBonus, Fixed64.Zero, Percent(BattleConstants.SpdBuffCap)));
+            Fixed64 speed = u.AttackSpeed * (Fixed64.OneValue + Fixed64.Clamp(u.MechanicSpeedBonus, Fixed64.Zero, Fixed64.FromFloat(BattleConstants.SpdBuffCap)));
             if (speed.Raw <= 0) return BattleConstants.TickRate;
             int ticks = (int)(((long)BattleConstants.TickRate * Fixed64.One) / speed.Raw);
             return ticks < 1 ? 1 : ticks;
